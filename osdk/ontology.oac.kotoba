@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isco-2151
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.communityelectricalengineeringisco2151.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isco-2151")
+  (:iri-base "https://itonami.cloud/ns/community-electrical-engineering-isco-2151#")
+
+  (class :community-electrical-engineering-isco-2151/CircuitAssessment
+    (:extends [:kotoba/Resource])
+    (:implements [:community-electrical-engineering-isco-2151/DomainGovernedArtifact])
+    (:primary-key :community-electrical-engineering-isco-2151/entityId)
+    (:required [:community-electrical-engineering-isco-2151/entityId :community-electrical-engineering-isco-2151/circuitDesignation :community-electrical-engineering-isco-2151/ampacityRating :community-electrical-engineering-isco-2151/voltageClass :community-electrical-engineering-isco-2151/topologyType :community-electrical-engineering-isco-2151/lastInspectionDate :community-electrical-engineering-isco-2151/isEnergized])
+    (:invariant "The advisor must not emit a decision; it only produces advisory output for the governor stage.")
+    (:meaning "Intake and advisory stage of the langgraph StateGraph that evaluates load proposals against circuit constraints before governance."))
+
+  (class :community-electrical-engineering-isco-2151/LoadProposal
+    (:extends [:kotoba/Resource])
+    (:implements [:community-electrical-engineering-isco-2151/DomainGovernedArtifact])
+    (:primary-key :community-electrical-engineering-isco-2151/entityId)
+    (:required [:community-electrical-engineering-isco-2151/entityId :community-electrical-engineering-isco-2151/proposedLoadCurrent :community-electrical-engineering-isco-2151/proposedVoltageClass :community-electrical-engineering-isco-2151/equipmentDescription :community-electrical-engineering-isco-2151/submitterIdentity :community-electrical-engineering-isco-2151/submissionTimestamp :community-electrical-engineering-isco-2151/isApproved])
+    (:invariant "Ampacity margin: proposed load current must not exceed the circuit's registered ampacity rating. Voltage-class match: proposed equipment vol")
+    (:meaning "Governance stage of the langgraph StateGraph that enforces hard invariants (ampacity margin, voltage-class match) and produces commit/hold d"))
+
+  (class :community-electrical-engineering-isco-2151/SafetyGovernanceRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:community-electrical-engineering-isco-2151/DomainGovernedArtifact])
+    (:primary-key :community-electrical-engineering-isco-2151/entityId)
+    (:required [:community-electrical-engineering-isco-2151/entityId :community-electrical-engineering-isco-2151/decisionOutcome :community-electrical-engineering-isco-2151/governorVersion :community-electrical-engineering-isco-2151/humanApprovalRequired :community-electrical-engineering-isco-2151/decisionTimestamp :community-electrical-engineering-isco-2151/invariantViolations :community-electrical-engineering-isco-2151/notes])
+    (:invariant "Ledger entries are immutable once appended; no entry may be modified or deleted after sealing.")
+    (:meaning "Append-only audit ledger that records every state transition in the governance pipeline with cryptographic payload hashing."))
+
+  (class :community-electrical-engineering-isco-2151/AuditLedgerEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:community-electrical-engineering-isco-2151/DomainGovernedArtifact])
+    (:primary-key :community-electrical-engineering-isco-2151/entityId)
+    (:required [:community-electrical-engineering-isco-2151/entityId :community-electrical-engineering-isco-2151/operationType :community-electrical-engineering-isco-2151/actorIdentity :community-electrical-engineering-isco-2151/entryTimestamp :community-electrical-engineering-isco-2151/payloadHash :community-electrical-engineering-isco-2151/isImmutable])
+    (:invariant "Each operation must carry a valid actorIdentity and a monotonically increasing sequence number within its pipeline.")
+    (:meaning "Represents a single operation in the governance pipeline (intake, advise, govern, decide, commit, hold) as a typed data structure."))
+
+  (class :community-electrical-engineering-isco-2151/PhysicalMeasurement
+    (:extends [:kotoba/Resource])
+    (:implements [:community-electrical-engineering-isco-2151/DomainGovernedArtifact])
+    (:primary-key :community-electrical-engineering-isco-2151/entityId)
+    (:required [:community-electrical-engineering-isco-2151/entityId :community-electrical-engineering-isco-2151/measuredCurrent :community-electrical-engineering-isco-2151/measuredVoltage :community-electrical-engineering-isco-2151/measurementTimestamp :community-electrical-engineering-isco-2151/probeStatus :community-electrical-engineering-isco-2151/isVerified])
+    (:invariant "Store writes must be transactional; partial writes across linked object types are forbidden.")
+    (:meaning "Persistent state store backing the langgraph StateGraph, holding circuit assessments, load proposals, and governance records."))
+
+  (class :community-electrical-engineering-isco-2151/OperatorIdentity
+    (:extends [:kotoba/Resource])
+    (:implements [:community-electrical-engineering-isco-2151/DomainGovernedArtifact])
+    (:primary-key :community-electrical-engineering-isco-2151/entityId)
+    (:required [:community-electrical-engineering-isco-2151/entityId :community-electrical-engineering-isco-2151/displayName :community-electrical-engineering-isco-2151/roleAssignment :community-electrical-engineering-isco-2151/registrationTimestamp :community-electrical-engineering-isco-2151/isActive :community-electrical-engineering-isco-2151/iscoCode])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A registered operator or engineer identity used for authentication and role assignment in the governance pipeline."))
+
+  (relation :community-electrical-engineering-isco-2151/circuitAssessmentHasLoadProposal
+    (:from :community-electrical-engineering-isco-2151/CircuitAssessment)
+    (:to :community-electrical-engineering-isco-2151/LoadProposal)
+    (:foreign-key :community-electrical-engineering-isco-2151/entityId))
+
+  (relation :community-electrical-engineering-isco-2151/loadProposalHasGovernanceRecord
+    (:from :community-electrical-engineering-isco-2151/LoadProposal)
+    (:to :community-electrical-engineering-isco-2151/SafetyGovernanceRecord)
+    (:foreign-key :community-electrical-engineering-isco-2151/entityId))
+
+  (relation :community-electrical-engineering-isco-2151/safetyGovernanceRecordHasLedgerEntry
+    (:from :community-electrical-engineering-isco-2151/SafetyGovernanceRecord)
+    (:to :community-electrical-engineering-isco-2151/AuditLedgerEntry)
+    (:foreign-key :community-electrical-engineering-isco-2151/entityId))
+
+  (relation :community-electrical-engineering-isco-2151/loadProposalHasPhysicalMeasurement
+    (:from :community-electrical-engineering-isco-2151/LoadProposal)
+    (:to :community-electrical-engineering-isco-2151/PhysicalMeasurement)
+    (:foreign-key :community-electrical-engineering-isco-2151/entityId))
+
+  (relation :community-electrical-engineering-isco-2151/operatorIdentityPerformsGovernance
+    (:from :community-electrical-engineering-isco-2151/OperatorIdentity)
+    (:to :community-electrical-engineering-isco-2151/SafetyGovernanceRecord)
+    (:foreign-key :community-electrical-engineering-isco-2151/entityId))
+
+  (action :community-electrical-engineering-isco-2151/submit-load-proposal
+    (:target :community-electrical-engineering-isco-2151/LoadProposal)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new load proposal record and triggers the intake stage of the governance pipeline."))
+
+  (action :community-electrical-engineering-isco-2151/approve-governance-decision
+    (:target :community-electrical-engineering-isco-2151/SafetyGovernanceRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Records human-approval of a governance decision, transitioning the record from hold to commit or reject."))
+
+  (action :community-electrical-engineering-isco-2151/append-audit-ledger-entry
+    (:target :community-electrical-engineering-isco-2151/AuditLedgerEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Appends an immutable entry to the audit ledger capturing a state transition or operation."))
+
+  (action :community-electrical-engineering-isco-2151/register-physical-measurement
+    (:target :community-electrical-engineering-isco-2151/PhysicalMeasurement)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Registers a new measurement probe result from the physical-AI bot for validation."))
+
+  (action :community-electrical-engineering-isco-2151/activate-operator-identity
+    (:target :community-electrical-engineering-isco-2151/OperatorIdentity)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Activates a registered operator identity and assigns a governance role."))
+
+)
