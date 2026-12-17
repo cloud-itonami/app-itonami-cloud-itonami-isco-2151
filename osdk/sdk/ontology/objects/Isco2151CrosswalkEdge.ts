@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { LoadProposal } from './LoadProposal.js';
+import type { Isco2151ConceptNode } from './Isco2151ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,26 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace PhysicalMeasurement {
+export namespace Isco2151CrosswalkEdge {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isVerified'
-    | 'measuredCurrent'
-    | 'measuredVoltage'
-    | 'measurementTimestamp'
-    | 'probeStatus'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly loadProposal: $SingleLinkAccessor<LoadProposal>;
+    readonly sourceConcept: $SingleLinkAccessor<Isco2151ConceptNode>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -44,15 +58,15 @@ export namespace PhysicalMeasurement {
     /**
      *   property status: active
      *
-     *   display name: 'EgressPermitted'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly egressPermitted: $PropType['boolean'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
+     *   display name: 'EgressPermitted'
      */
-    readonly entityId: $PropType['string'];
+    readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -68,33 +82,33 @@ export namespace PhysicalMeasurement {
     /**
      *   property status: active
      *
-     *   display name: 'IsVerified'
+     *   display name: 'MappingRelation'
      */
-    readonly isVerified: $PropType['boolean'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MeasuredCurrent'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly measuredCurrent: $PropType['double'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MeasuredVoltage'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly measuredVoltage: $PropType['double'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MeasurementTimestamp'
+     *   display name: 'TargetConceptCode'
      */
-    readonly measurementTimestamp: $PropType['timestamp'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProbeStatus'
+     *   display name: 'TargetSchemeCode'
      */
-    readonly probeStatus: $PropType['string'] | undefined;
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -110,35 +124,35 @@ export namespace PhysicalMeasurement {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<PhysicalMeasurement, PhysicalMeasurement.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco2151CrosswalkEdge, Isco2151CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof PhysicalMeasurement.Props = keyof PhysicalMeasurement.Props,
-  > = $Osdk.Instance<PhysicalMeasurement, OPTIONS, K>;
+    K extends keyof Isco2151CrosswalkEdge.Props = keyof Isco2151CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isco2151CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof PhysicalMeasurement.Props = keyof PhysicalMeasurement.Props,
+    K extends keyof Isco2151CrosswalkEdge.Props = keyof Isco2151CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface PhysicalMeasurement extends $ObjectTypeDefinition {
+export interface Isco2151CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'PhysicalMeasurement';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isco2151CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: PhysicalMeasurement.ObjectSet;
-    props: PhysicalMeasurement.Props;
-    linksType: PhysicalMeasurement.Links;
-    strictProps: PhysicalMeasurement.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'PhysicalMeasurement';
-    description: 'A measurement probe result from the physical-AI bot (physai_measure.py) validating circuit or load parameters.';
-    displayName: 'Physical Measurement';
+    objectSet: Isco2151CrosswalkEdge.ObjectSet;
+    props: Isco2151CrosswalkEdge.Props;
+    linksType: Isco2151CrosswalkEdge.Links;
+    strictProps: Isco2151CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isco2151CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISCO-2151 concepts to external registries.';
+    displayName: 'ISCO-2151 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,18 +160,30 @@ export interface PhysicalMeasurement extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      loadProposal: $ObjectMetadata.Link<LoadProposal, false>;
+      sourceConcept: $ObjectMetadata.Link<Isco2151ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -167,15 +193,15 @@ export interface PhysicalMeasurement extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EgressPermitted'
+       *   display name: 'CrosswalkEdgeId'
        */
-      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
+       *   display name: 'EgressPermitted'
        */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -191,33 +217,33 @@ export interface PhysicalMeasurement extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsVerified'
+       *   display name: 'MappingRelation'
        */
-      isVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MeasuredCurrent'
+       *   display name: 'OntologyVerificationState'
        */
-      measuredCurrent: $PropertyDef<'double', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MeasuredVoltage'
+       *   display name: 'RepositoryAnchorId'
        */
-      measuredVoltage: $PropertyDef<'double', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MeasurementTimestamp'
+       *   display name: 'TargetConceptCode'
        */
-      measurementTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProbeStatus'
+       *   display name: 'TargetSchemeCode'
        */
-      probeStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -231,21 +257,21 @@ export interface PhysicalMeasurement extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.PhysicalMeasurement';
+    rid: 'ri.Isco2151CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const PhysicalMeasurement = {
+export const Isco2151CrosswalkEdge = {
   type: 'object',
-  apiName: 'PhysicalMeasurement',
+  apiName: 'Isco2151CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.PhysicalMeasurement',
+    rid: 'ri.Isco2151CrosswalkEdge',
   },
-} satisfies PhysicalMeasurement & { internalDoNotUseMetadata: { rid: string } } as PhysicalMeasurement;
+} satisfies Isco2151CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isco2151CrosswalkEdge;

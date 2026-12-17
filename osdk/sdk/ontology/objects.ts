@@ -1,6 +1,6 @@
-export { AuditLedgerEntry } from './objects/AuditLedgerEntry.js';
-export { CircuitAssessment } from './objects/CircuitAssessment.js';
-export { LoadProposal } from './objects/LoadProposal.js';
-export { OperatorIdentity } from './objects/OperatorIdentity.js';
-export { PhysicalMeasurement } from './objects/PhysicalMeasurement.js';
-export { SafetyGovernanceRecord } from './objects/SafetyGovernanceRecord.js';
+export { RepositoryAnchor } from './objects/RepositoryAnchor.js';
+export { Isco2151ConceptNode } from './objects/Isco2151ConceptNode.js';
+export { Isco2151CrosswalkEdge } from './objects/Isco2151CrosswalkEdge.js';
+export { Isco2151Receipt } from './objects/Isco2151Receipt.js';
+export { Isco2151SchemeEntry } from './objects/Isco2151SchemeEntry.js';
+export { BunruiTaikeiScheme } from './objects/BunruiTaikeiScheme.js';
