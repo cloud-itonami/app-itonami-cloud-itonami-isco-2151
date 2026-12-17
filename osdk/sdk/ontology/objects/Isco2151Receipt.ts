@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { LoadProposal } from './LoadProposal.js';
+import type { Isco2151SchemeEntry } from './Isco2151SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,39 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace CircuitAssessment {
+export namespace Isco2151Receipt {
   export type PropertyKeys =
-    | 'ampacityRating'
-    | 'circuitDesignation'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isEnergized'
-    | 'lastInspectionDate'
-    | 'topologyType'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
     | 'validationDigest'
-    | 'voltageClass';
+    | 'verifiedAt';
 
   export interface Links {
-    readonly loadProposals: LoadProposal.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Isco2151SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AmpacityRating'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly ampacityRating: $PropType['double'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'CircuitDesignation'
-     */
-    readonly circuitDesignation: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -63,12 +58,6 @@ export namespace CircuitAssessment {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -81,21 +70,39 @@ export namespace CircuitAssessment {
     /**
      *   property status: active
      *
-     *   display name: 'IsEnergized'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isEnergized: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastInspectionDate'
+     *   display name: 'ReceiptId'
      */
-    readonly lastInspectionDate: $PropType['timestamp'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'TopologyType'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly topologyType: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RootCid'
+     */
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -111,41 +118,41 @@ export namespace CircuitAssessment {
     /**
      *   property status: active
      *
-     *   display name: 'VoltageClass'
+     *   display name: 'VerifiedAt'
      */
-    readonly voltageClass: $PropType['string'] | undefined;
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<CircuitAssessment, CircuitAssessment.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco2151Receipt, Isco2151Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CircuitAssessment.Props = keyof CircuitAssessment.Props,
-  > = $Osdk.Instance<CircuitAssessment, OPTIONS, K>;
+    K extends keyof Isco2151Receipt.Props = keyof Isco2151Receipt.Props,
+  > = $Osdk.Instance<Isco2151Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CircuitAssessment.Props = keyof CircuitAssessment.Props,
+    K extends keyof Isco2151Receipt.Props = keyof Isco2151Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface CircuitAssessment extends $ObjectTypeDefinition {
+export interface Isco2151Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'CircuitAssessment';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isco2151Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: CircuitAssessment.ObjectSet;
-    props: CircuitAssessment.Props;
-    linksType: CircuitAssessment.Links;
-    strictProps: CircuitAssessment.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'CircuitAssessment';
-    description: 'A registered electrical circuit with ampacity rating, voltage class, and physical topology used as the basis for load proposals.';
-    displayName: 'Circuit Assessment';
+    objectSet: Isco2151Receipt.ObjectSet;
+    props: Isco2151Receipt.Props;
+    linksType: Isco2151Receipt.Links;
+    strictProps: Isco2151Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isco2151Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISCO-2151.';
+    displayName: 'ISCO-2151 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,30 +160,24 @@ export interface CircuitAssessment extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      loadProposals: $ObjectMetadata.Link<LoadProposal, true>;
+      schemeEntry: $ObjectMetadata.Link<Isco2151SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AmpacityRating'
+       *   display name: 'CanonicalTargetId'
        */
-      ampacityRating: $PropertyDef<'double', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'CircuitDesignation'
-       */
-      circuitDesignation: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -192,12 +193,6 @@ export interface CircuitAssessment extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -210,21 +205,39 @@ export interface CircuitAssessment extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsEnergized'
+       *   display name: 'OntologyVerificationState'
        */
-      isEnergized: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastInspectionDate'
+       *   display name: 'ReceiptId'
        */
-      lastInspectionDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TopologyType'
+       *   display name: 'RepositoryAnchorId'
        */
-      topologyType: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RootCid'
+       */
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -240,25 +253,25 @@ export interface CircuitAssessment extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'VoltageClass'
+       *   display name: 'VerifiedAt'
        */
-      voltageClass: $PropertyDef<'string', 'nullable', 'single'>;
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.CircuitAssessment';
+    rid: 'ri.Isco2151Receipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const CircuitAssessment = {
+export const Isco2151Receipt = {
   type: 'object',
-  apiName: 'CircuitAssessment',
+  apiName: 'Isco2151Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.CircuitAssessment',
+    rid: 'ri.Isco2151Receipt',
   },
-} satisfies CircuitAssessment & { internalDoNotUseMetadata: { rid: string } } as CircuitAssessment;
+} satisfies Isco2151Receipt & { internalDoNotUseMetadata: { rid: string } } as Isco2151Receipt;
